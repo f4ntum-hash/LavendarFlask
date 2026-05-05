@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Lavender Candles{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h1 class="fw-bold" style="color: var(--purple);">
+                <i class="fas fa-envelope"></i> Contact Us
+            </h1>
+            <hr class="mx-auto" style="width: 100px; height: 3px; background: var(--lilac-dark);">
+            <p>Have questions? We'd love to hear from you!</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <h4><i class="fas fa-info-circle"></i> Get in Touch</h4>
+                    <hr>
+                    <p>
+                        <i class="fas fa-map-marker-alt text-primary"></i> 
+                        <strong>Visit Us:</strong><br>
+                        123 Lavender Lane, Candleville, CA 90210
+                    </p>
+                    <p>
+                        <i class="fas fa-phone text-primary"></i> 
+                        <strong>Call Us:</strong><br>
+                        (555) 123-CANDLE
+                    </p>
+                    <p>
+                        <i class="fas fa-clock text-primary"></i> 
+                        <strong>Hours:</strong><br>
+                        Mon-Fri: 9AM - 6PM<br>
+                        Sat: 10AM - 4PM<br>
+                        Sun: Closed
+                    </p>
+                    <hr>
+                    <h5>Follow Us</h5>
+                    <div class="mt-2">
+                        <a href="#" class="btn btn-outline-primary"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="btn btn-outline-info"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-secondary"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-paper-plane"></i> Send us a Message</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('contact') }}" novalidate>
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name *</label>
+                            {{ form.name(class="form-control", placeholder="Enter your full name") }}
+                            {% if form.name.errors %}
+                                {% for error in form.name.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            {{ form.email(class="form-control", placeholder="Enter your email") }}
+                            {% if form.email.errors %}
+                                {% for error in form.email.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number (Optional)</label>
+                            {{ form.phone(class="form-control", placeholder="Enter your phone number") }}
+                            {% if form.phone.errors %}
+                                {% for error in form.phone.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject *</label>
+                            {{ form.subject(class="form-control", placeholder="What is this regarding?") }}
+                            {% if form.subject.errors %}
+                                {% for error in form.subject.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message *</label>
+                            {{ form.message(class="form-control", rows=5, placeholder="Please provide details...") }}
+                            {% if form.message.errors %}
+                                {% for error in form.message.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lilac">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

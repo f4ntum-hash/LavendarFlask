@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Candle | Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="admin-sidebar">
+                <h5 class="text-center mb-3">
+                    <i class="fas fa-user-shield"></i> Admin Panel
+                </h5>
+                <hr>
+                <div class="nav flex-column nav-pills">
+                    <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a class="nav-link active" href="{{ url_for('admin_candles') }}">
+                        <i class="fas fa-fire"></i> Manage Candles
+                    </a>
+                    <a class="nav-link" href="{{ url_for('admin_orders') }}">
+                        <i class="fas fa-shopping-cart"></i> Orders
+                    </a>
+                    <a class="nav-link" href="{{ url_for('admin_messages') }}">
+                        <i class="fas fa-envelope"></i> Contact Messages
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-plus"></i> Add New Candle</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('admin_add_candle') }}" novalidate>
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Candle Name *</label>
+                                {{ form.name(class="form-control", placeholder="e.g., Lavender Dream") }}
+                                {% if form.name.errors %}
+                                    {% for error in form.name.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="price" class="form-label">Price ($) *</label>
+                                {{ form.price(class="form-control", placeholder="19.99", step="0.01") }}
+                                {% if form.price.errors %}
+                                    {% for error in form.price.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <label for="stock" class="form-label">Stock Quantity *</label>
+                                {{ form.stock(class="form-control", placeholder="100") }}
+                                {% if form.stock.errors %}
+                                    {% for error in form.stock.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="scent" class="form-label">Scent *</label>
+                                {{ form.scent(class="form-control", placeholder="Lavender, Vanilla, etc.") }}
+                                {% if form.scent.errors %}
+                                    {% for error in form.scent.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="size" class="form-label">Size *</label>
+                                {{ form.size(class="form-select") }}
+                                {% if form.size.errors %}
+                                    {% for error in form.size.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="image_url" class="form-label">Image URL</label>
+                            {{ form.image_url(class="form-control", placeholder="https://example.com/candle-image.jpg") }}
+                            {% if form.image_url.errors %}
+                                {% for error in form.image_url.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                            <small class="form-text text-muted">Optional. Provide a direct image URL.</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description *</label>
+                            {{ form.description(class="form-control", rows=5, placeholder="Describe your candle...") }}
+                            {% if form.description.errors %}
+                                {% for error in form.description.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lilac">
+                                <i class="fas fa-save"></i> Add Candle
+                            </button>
+                            <a href="{{ url_for('admin_candles') }}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Candles
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

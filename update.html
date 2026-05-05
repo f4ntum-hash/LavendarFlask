@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Update Entry - Lilac Dashboard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-8">
+        <div class="form-card">
+            <div class="card-header">
+                <h2><i class="fas fa-edit"></i> Update Entry</h2>
+            </div>
+            
+            <form method="POST">
+                <div class="mb-4">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="title" name="title" required 
+                           value="{{ entry.title }}" maxlength="100">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="5" 
+                              required>{{ entry.description }}</textarea>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i> Update Entry
+                    </button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="dashboard-card mt-3" style="background: #fff3cd;">
+            <h5><i class="fas fa-exclamation-triangle"></i> Delete this entry?</h5>
+            <button onclick="confirmDelete({{ entry.id }})" class="btn btn-danger btn-sm">
+                <i class="fas fa-trash"></i> Delete Entry
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
